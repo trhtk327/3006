@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספרים</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial;
+  color:#fff;
+  background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+  background-size:400% 400%;
+  animation:bgMove 30s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
+.header{
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+  padding:14px;
+  font-size:20px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* CONTAINER */
+.container{
+  padding:20px 15px;
+}
+
+/* CARD */
+.card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(145deg,#1c1f2b,#2a2f45);
+  border-radius:14px;
+  padding:18px;
+  margin:12px 0;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.2s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  background:linear-gradient(145deg,#23273a,#343a5a);
+}
+
+.card-title{font-size:18px}
+.card-sub{font-size:13px;opacity:0.6;margin-top:4px}
+
+/* MODAL */
+.overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+}
+.overlay.active{display:block}
+
+.modal{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:92%;
+  height:75%;
+  background:#000;
+  border-radius:20px;
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+.modal.active{display:flex}
+
+/* FULLSCREEN */
+.modal.full{
+  width:100%;
+  height:100%;
+  border-radius:0;
+}
+
+/* IFRAME */
+.modal iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* BUTTONS */
+.modal-buttons{
+  position:absolute;
+  top:10px;
+  left:10px;
+  display:flex;
+  gap:10px;
+}
+
+.modal-btn{
+  background:rgba(0,0,0,0.6);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+.modal-btn:hover{background:rgba(255,255,255,0.2)}
+</style>
+</head>
+
+<body>
+
+<div class="header">📚 ספרים</div>
+
+<div class="container">
+
+<div class="card" onclick="openModal('1Zt-TJTB3Yo8iG3Kdshxf2ILg_EptcXVw')">
+  <div><div class="card-title">אבן החכמים</div><div class="card-sub">הספר הראשון</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('1lnF9h66B3cDIH3h_abQJ70zFGXuYNxJ')">
+  <div><div class="card-title">חדר הסודות</div><div class="card-sub">השנה השנייה</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('1N7Euv3EgnJS1Xt0YaK_-uDgn5I81BrS6')">
+  <div><div class="card-title">האסיר מאזקבאן</div><div class="card-sub">סיפור אפל יותר</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('1jPJdjEY4DTSxZO-flnXzh2ZATdRFi3tv')">
+  <div><div class="card-title">גביע האש</div><div class="card-sub">טורניר הקוסמים</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('1vFn8nHKURx1567AOvyHctNa04RC3JBLr')">
+  <div><div class="card-title">מסדר עוף החול</div><div class="card-sub">המאבק מתעצם</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('17wzYYPrBJvfqRzV2yLNENt8j2le8fBFa')">
+  <div><div class="card-title">הנסיך חצוי הדם</div><div class="card-sub">סודות מתגלים</div></div><div>▶</div>
+</div>
+
+<div class="card" onclick="openModal('1ZVu7BHvNricVapJnTcunfPYePuGgsv-A')">
+  <div><div class="card-title">אוצרות המוות</div><div class="card-sub">הסיום הגדול</div></div><div>▶</div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="overlay" class="overlay" onclick="closeModal()"></div>
+
+<div id="modal" class="modal">
+  <div class="modal-buttons">
+    <div class="modal-btn" onclick="toggleFull()">🔍 הגדל</div>
+    <div class="modal-btn" onclick="closeModal()">✖ סגור</div>
+  </div>
+  <iframe id="frame"></iframe>
+</div>
+
+<script>
+let isFull=false;
+
+function openModal(id){
+ document.getElementById('overlay').classList.add('active');
+ document.getElementById('modal').classList.add('active');
+ document.getElementById('frame').src=`https://drive.google.com/file/d/${id}/preview`;
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ document.getElementById('overlay').classList.remove('active');
+ document.getElementById('modal').classList.remove('active');
+ document.getElementById('frame').src="";
+ document.body.style.overflow="auto";
+ document.getElementById('modal').classList.remove('full');
+ isFull=false;
+}
+
+function toggleFull(){
+ let modal=document.getElementById('modal');
+ isFull=!isFull;
+ modal.classList.toggle('full');
+}
+</script>
+
+</body>
+</html>
